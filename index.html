@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los cimientos del Cálculo Integral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Los cimientos del<br><em>Cálculo Integral</em></h1>
+    <p class="subtitle">De rectángulos que aproximan a un área exacta: cuatro ideas que conectan las Sumas de Riemann con el Teorema Fundamental del Cálculo.</p>
+  </header>
+
+  <!-- SIGNATURE INTERACTIVE VISUALIZER -->
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <h2>De la suma al área exacta</h2>
+        <p>Mueve el control para aumentar el número de rectángulos <em>n</em> y observa cómo la suma de Riemann se acerca al valor de la integral definida.</p>
+      </div>
+      <div class="hero-stat">
+        <div class="val" id="sumVal">—</div>
+        <div class="lab">suma ≈ área</div>
+      </div>
+    </div>
+
+    <svg id="riemannSvg" viewBox="0 0 760 300" preserveAspectRatio="xMidYMid meet"></svg>
+
+    <div class="controls">
+      <label for="nSlider">n = <span id="nVal">6</span> rectángulos</label>
+      <input type="range" id="nSlider" min="1" max="60" value="6" step="1">
+      <div class="mode-toggle" id="modeToggle">
+        <button data-mode="left">Izquierda</button>
+        <button data-mode="mid" class="active">Punto medio</button>
+        <button data-mode="right">Derecha</button>
+      </div>
+    </div>
+    <p class="hero-note">Función mostrada: \( f(x) = 5 - 0.1(x-6)^2 \) en el intervalo \([0, 12]\). El área exacta bajo la curva (el valor de la integral definida) es el número al que se aproxima la suma conforme <em>n</em> crece.</p>
+  </div>
+
+  <div class="section-label"><span>Conceptos clave · toca cada tarjeta</span><div class="rule"></div></div>
+
+  <!-- TOPIC CARDS -->
+  <div class="grid4">
+
+    <!-- 1. Sumas de Riemann -->
+    <div class="card" data-topic="riemann">
+      <button class="card-head" aria-expanded="false">
+        <div class="icon-box">
+          <img src="img/su.png" alt="Convergencia de sumas de Riemann">
+        </div>
+        <div class="card-title"><span class="num">01</span><h3>Sumas de Riemann</h3></div>
+        <span class="chevron">+</span>
+      </button>
+      <div class="card-body"><div class="card-body-inner">
+        <p>Una suma de Riemann aproxima el área bajo una curva \(f(x)\) en \([a,b]\) dividiendo el intervalo en \(n\) subintervalos y sumando el área de los rectángulos formados con la altura de \(f\) evaluada en un punto de cada subintervalo.</p>
+        <div class="formula-box">\[ S_n = \sum_{i=1}^{n} f(x_i^{*}) \, \Delta x, \qquad \Delta x = \frac{b-a}{n} \]</div>
+        <p>Según el punto \(x_i^{*}\) que se elija dentro de cada subintervalo, la suma puede ser <strong>por la izquierda</strong>, <strong>por la derecha</strong> o <strong>del punto medio</strong> — como se muestra en el simulador de arriba. Cuantos más rectángulos se usan, mejor es la aproximación al área real.</p>
+       
+      </div></div>
+    </div>
+
+    <!-- 2. Integral Definida -->
+    <div class="card" data-topic="integral">
+      <button class="card-head" aria-expanded="false">
+        <div class="icon-box">
+          <img src="img/inte.png" alt="Área bajo la curva como integral definida">
+        </div>
+        <div class="card-title"><span class="num">02</span><h3>Integral definida</h3></div>
+        <span class="chevron">+</span>
+      </button>
+      <div class="card-body"><div class="card-body-inner">
+        <p>La integral definida es el <strong>límite</strong> de la suma de Riemann cuando el número de rectángulos tiende a infinito (y por tanto \(\Delta x \to 0\)). Representa el área neta con signo entre la curva y el eje \(x\) en \([a,b]\).</p>
+        <div class="formula-box">\[ \int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=1}^{n} f(x_i^{*}) \, \Delta x \]</div>
+        <p>En la notación, \(a\) y \(b\) son los <strong>límites de integración</strong>, \(f(x)\) es el <strong>integrando</strong> y \(dx\) indica la variable respecto a la cual se integra. Si \(f(x) \geq 0\), el resultado es el área bajo la curva; si \(f(x)<0\) en parte del intervalo, esa parte resta al área total.</p>
+
+      </div></div>
+    </div>
+
+    <!-- 3. Propiedades -->
+    <div class="card" data-topic="propiedades">
+      <button class="card-head" aria-expanded="false">
+        <div class="icon-box">
+          <img src="img/propi.png" alt="Propiedad de aditividad de la integral">
+        </div>
+        <div class="card-title"><span class="num">03</span><h3>Propiedades de la integral</h3></div>
+        <span class="chevron">+</span>
+      </button>
+      <div class="card-body"><div class="card-body-inner">
+        <p>Estas propiedades permiten manipular y simplificar integrales definidas sin necesidad de calcularlas desde la definición cada vez:</p>
+        <ul class="prop-list">
+          <li><span class="p-name">Intervalo nulo</span><span>\( \displaystyle\int_a^a f(x)\,dx = 0 \)</span></li>
+          <li><span class="p-name">Inversión</span><span>\( \displaystyle\int_a^b f(x)\,dx = -\int_b^a f(x)\,dx \)</span></li>
+          <li><span class="p-name">Constante múltiplo</span><span>\( \displaystyle\int_a^b k\,f(x)\,dx = k\int_a^b f(x)\,dx \)</span></li>
+          <li><span class="p-name">Suma / resta</span><span>\( \displaystyle\int_a^b [f(x)\pm g(x)]\,dx = \int_a^b f(x)\,dx \pm \int_a^b g(x)\,dx \)</span></li>
+          <li><span class="p-name">Aditividad</span><span>\( \displaystyle\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx \)</span></li>
+          <li><span class="p-name">Signo</span><span>Si \(f(x)\geq 0\) en \([a,b]\), entonces \(\displaystyle\int_a^b f(x)\,dx \geq 0\)</span></li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- 4. Teorema Fundamental del Cálculo -->
+    <div class="card" data-topic="tfc">
+      <button class="card-head" aria-expanded="false">
+        <div class="icon-box">
+          <img src="img/te.png" alt="Interpretación geométrica del Teorema Fundamental del Cálculo">
+        </div>
+        <div class="card-title"><span class="num">04</span><h3>Teorema Fundamental del Cálculo</h3></div>
+        <span class="chevron">+</span>
+      </button>
+      <div class="card-body"><div class="card-body-inner">
+        <p>El TFC conecta la derivación y la integración como <strong>operaciones inversas</strong>, uniendo la idea geométrica de área (integral) con la idea de razón de cambio (derivada).</p>
+        <p><strong>Primera parte:</strong> si \(F(x) = \displaystyle\int_a^x f(t)\,dt\), entonces \(F\) es derivable y</p>
+        <div class="formula-box">\[ F'(x) = f(x) \]</div>
+        <p><strong>Segunda parte</strong> (regla de evaluación): si \(F\) es una antiderivada de \(f\) en \([a,b]\), entonces</p>
+        <div class="formula-box">\[ \int_a^b f(x)\,dx = F(b) - F(a) \]</div>
+        <p>Gracias a esta segunda parte ya no es necesario calcular el límite de una suma de Riemann para evaluar una integral definida: basta con encontrar una antiderivada y evaluarla en los extremos del intervalo.</p>
+      </div></div>
+    </div>
+
+    <!-- 5. Referencias -->
+    <div class="card" data-topic="tfc">
+      <button class="card-head" aria-expanded="false">
+        <div class="icon-box">
+          <img src="img/ref.jpg" alt="Interpretación geométrica del Teorema Fundamental del Cálculo">
+        </div>
+        <div class="card-title"><span class="num">05</span><h3>Referencias Bibliograficas</h3></div>
+        <span class="chevron">+</span>
+      </button>
+      <div class="card-body"><div class="card-body-inner">
+        <p>Referencias necesarias por que cada investigacion la necesita :D</p>
+        <p>Contenido teórico (libros de texto abiertos, acceso libre): 
+        </p>
+        <div class="formula-box">
+        <p><strong>Herman, E. "Jed" & Strang, G. (OpenStax). Calculus Volume 1 — Sección 5.1 Approximating Areas (Sumas de Riemann)</strong>
+          <a href="https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas">https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas</a></p>
+        </div>
+        <div class="formula-box">
+        <p><strong>Herman, E. "Jed" & Strang, G. (OpenStax). Calculus Volume 1 — Sección 5.2 The Definite Integral:</strong>
+        <a href="https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral">https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral</a></p>
+        </div>
+        <div class="formula-box">
+        <p><strong>Herman, E. "Jed" & Strang, G. (OpenStax). Calculus Volume 1 — Cap. 5, Conceptos y términos clave (Propiedades, TFC):</strong>
+        <a href=" https://openstax.org/books/calculus-volume-1/pages/5-key-terms"> https://openstax.org/books/calculus-volume-1/pages/5-key-terms</a></p>
+        </div>
+        <div class="formula-box">
+        <p><strong>Wikipedia contributors. Fundamental theorem of calculus:</strong>
+        <a href="https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus">https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus</a></p>
+        </div>
+        <span class="img-credit">Imagenes: Sacadas de Google y de Wikimedia Commons </span>
+      </div></div>
+    </div>
+  </div>
+
+  <footer>Espero que le haya gustado</footer>
+  <div class="contenedor-video">
+  <video src="img/hastalaproximaa.mp4" controls width="640"heignt="360"></video></div>
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

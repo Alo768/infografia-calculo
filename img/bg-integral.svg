@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">
+  <!-- Tileable background motif for a calculus-themed page:
+       a faint curve with shaded area under it (the visual idea of
+       a definite integral) plus a couple of integral symbols. -->
+  <g fill="none" stroke="#B9C6D6" stroke-width="1.4" opacity="0.55">
+    <!-- axis -->
+    <line x1="20" y1="360" x2="400" y2="360"/>
+    <line x1="20" y1="360" x2="20" y2="40"/>
+  </g>
+
+  <!-- shaded area under the curve -->
+  <path d="M20,360 C 90,220 150,180 210,190 C 280,205 330,260 380,230 L380,360 Z"
+        fill="#2F7D6E" opacity="0.045"/>
+
+  <!-- the curve itself -->
+  <path d="M20,360 C 90,220 150,180 210,190 C 280,205 330,260 380,230"
+        fill="none" stroke="#2F7D6E" stroke-width="1.6" opacity="0.30"/>
+
+  <!-- dashed bounds a and b -->
+  <g stroke="#8896A6" stroke-width="1" stroke-dasharray="3 4" opacity="0.35">
+    <line x1="60" y1="360" x2="60" y2="255"/>
+    <line x1="345" y1="360" x2="345" y2="240"/>
+  </g>
+
+  <!-- faint integral symbols scattered -->
+  <text x="255" y="120" font-family="Georgia, serif" font-size="64" fill="#B9C6D6" opacity="0.35">&#8747;</text>
+  <text x="330" y="330" font-family="Georgia, serif" font-size="34" fill="#B9C6D6" opacity="0.3">dx</text>
+  <text x="70" y="90" font-family="Georgia, serif" font-size="26" fill="#B9C6D6" opacity="0.28">f(x)</text>
+</svg>
